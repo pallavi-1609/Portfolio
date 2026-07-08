@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pallavi — ML & Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0E1420;
+    --ink-2: #141B2B;
+    --panel: #17202F;
+    --border: #2A3441;
+    --text: #EDEFF3;
+    --muted: #8B96A8;
+    --amber: #FFB020;
+    --cyan: #4FD1C5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.045) 1px, transparent 0);
+    background-size: 34px 34px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.03em;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--amber); color: var(--ink); }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  /* ---------- Layout shells ---------- */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 120px 0; position: relative; }
+  @media (max-width: 640px) { section { padding: 80px 0; } .wrap { padding: 0 20px; } }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1.in-view { transition-delay: 0.08s; }
+  .reveal-delay-2.in-view { transition-delay: 0.16s; }
+  .reveal-delay-3.in-view { transition-delay: 0.24s; }
+  .sec-head, .skill-card, .cert-card, .project, .contact-box {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .sec-head.in-view, .skill-card.in-view, .cert-card.in-view, .project.in-view, .contact-box.in-view {
+    opacity: 1; transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sec-head, .skill-card, .cert-card, .project, .contact-box { opacity: 1; transform: none; transition: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- Pull quote ---------- */
+  .pull-quote {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+    border-left: 3px solid var(--amber);
+    padding: 4px 0 4px 24px;
+    margin-bottom: 28px;
+  }
+
+  /* ---------- Stat strip ---------- */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 40px 0 8px;
+  }
+  @media (max-width: 760px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } }
+  .stat-cell {
+    background: var(--panel);
+    padding: 22px 18px;
+  }
+  .stat-cell .num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    font-weight: 700;
+    color: var(--cyan);
+    display: block;
+  }
+  .stat-cell .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: block;
+    margin-top: 6px;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(14,20,32,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 68px;
+  }
+  .nav-logo { font-weight: 700; font-size: 1.1rem; }
+  .nav-logo .dot { color: var(--amber); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 0.9rem; color: var(--muted); transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  @media (max-width: 640px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 68px;
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+    width: 100%;
+  }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; color: var(--cyan);
+    margin-bottom: 20px;
+  }
+  .eyebrow::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 0 4px rgba(79,209,197,0.15);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.08;
+    margin-bottom: 22px;
+  }
+  .hero h1 .accent { color: var(--amber); }
+
+  .hero p.lede {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 32px;
+  }
+
+  .cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px;
+    border-radius: 6px;
+    font-size: 0.92rem; font-weight: 600;
+    transition: transform 0.15s ease, background 0.2s;
+  }
+  .btn-primary {
+    background: var(--amber); color: var(--ink);
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* Node graph signature */
+  .node-graph { width: 100%; aspect-ratio: 1/1; max-width: 420px; margin: 0 auto; }
+  .node-graph svg { width: 100%; height: 100%; }
+  .node-line {
+    stroke: var(--border);
+    stroke-width: 1.5;
+  }
+  .node-pulse {
+    stroke: var(--amber);
+    stroke-width: 2;
+    stroke-dasharray: 6 260;
+    animation: travel 4s linear infinite;
+    opacity: 0.9;
+  }
+  .node-pulse.cyan { stroke: var(--cyan); animation-delay: -1.3s; animation-duration: 5s; }
+  .node-pulse.slow { animation-delay: -2.6s; animation-duration: 6s; }
+  @keyframes travel {
+    to { stroke-dashoffset: -266; }
+  }
+  .node-dot { fill: var(--ink-2); stroke: var(--border); stroke-width: 1.5; }
+  .node-dot.lit { fill: var(--amber); stroke: var(--amber); }
+  .node-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    fill: var(--muted);
+  }
+
+  /* ---------- Section headers ---------- */
+  .sec-head { margin-bottom: 56px; }
+  .sec-num {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--amber);
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .sec-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+  /* ---------- About ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+  @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-grid p { color: var(--muted); margin-bottom: 18px; }
+  .about-grid strong { color: var(--text); }
+
+  .fact-list { border-top: 1px solid var(--border); }
+  .fact {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+  }
+  .fact span:first-child { color: var(--muted); }
+  .fact span:last-child { font-family: 'JetBrains Mono', monospace; text-align: right; }
+
+  /* ---------- Skills ---------- */
+  .skill-groups {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  @media (max-width: 760px) { .skill-groups { grid-template-columns: 1fr; } }
+  .skill-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 26px;
+  }
+  .skill-card h3 {
+    font-size: 1rem; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .skill-card h3 .tick { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: var(--ink-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* ---------- Projects ---------- */
+  .project {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px;
+    margin-bottom: 20px;
+    background: var(--panel);
+    transition: border-color 0.2s;
+  }
+  .project:hover { border-color: var(--cyan); }
+  /* ---------- Project icons (per-project signature visuals) ---------- */
+  .project-header { display: flex; gap: 16px; align-items: flex-start; flex: 1; min-width: 0; }
+  .project-icon {
+    width: 52px; height: 52px; flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--ink-2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .project-icon svg { width: 34px; height: 34px; }
+
+  .mini-signal-lit { animation: live-blink 1.6s ease-in-out infinite; }
+
+  .ab-bar-a { transform-box: fill-box; transform-origin: bottom; animation: ab-a 2.4s ease-in-out infinite; }
+  .ab-bar-b { transform-box: fill-box; transform-origin: bottom; animation: ab-b 2.4s ease-in-out infinite; }
+  @keyframes ab-a { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+  @keyframes ab-b { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.5); } }
+
+  .trend-line { stroke-dasharray: 60; animation: draw-trend 3s ease-in-out infinite; }
+  @keyframes draw-trend { 0% { stroke-dashoffset: 60; } 50% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -60; } }
+
+  .scale-icon { transform-box: fill-box; transform-origin: top center; animation: scale-tilt 3s ease-in-out infinite; }
+  @keyframes scale-tilt { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+  .pin-ping { transform-box: fill-box; transform-origin: center; animation: pin-ping-anim 2.2s ease-out infinite; }
+  @keyframes pin-ping-anim { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.7); opacity: 0; } }
+
+  .water-fill { animation: water-rise 3s ease-in-out infinite; }
+  @keyframes water-rise { 0%, 100% { transform: translateY(12px); } 50% { transform: translateY(0); } }
+
+  .scan-line { animation: scan-move 2.4s ease-in-out infinite; }
+  @keyframes scan-move { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(26px); } }
+
+  .chat-dot { transform-box: fill-box; transform-origin: center; animation: chat-bounce 1.2s ease-in-out infinite; }
+  .chat-dot.d2 { animation-delay: 0.15s; }
+  .chat-dot.d3 { animation-delay: 0.3s; }
+  @keyframes chat-bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-3px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ab-bar-a, .ab-bar-b, .trend-line, .scale-icon, .pin-ping,
+    .water-fill, .scan-line, .chat-dot, .mini-signal-lit {
+      animation: none !important;
+    }
+  }
+
+  .project-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 20px; margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .project h3 { font-size: 1.2rem; }
+  .project-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--amber);
+    border: 1px solid rgba(255,176,32,0.35);
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .project p { color: var(--muted); margin-bottom: 16px; max-width: 640px; }
+  .project .tags { margin-top: 4px; }
+
+  /* ---------- Contact ---------- */
+  .contact-box {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--panel);
+    padding: 56px;
+    text-align: center;
+  }
+  @media (max-width: 640px) { .contact-box { padding: 36px 24px; } }
+  .contact-box h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); margin-bottom: 16px; }
+  .contact-box p { color: var(--muted); margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  /* ---------- Traffic intersection simulation (hero signature) ---------- */
+  .sim-caption {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-top: 14px;
+  }
+  .sim-caption .live-dot {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--cyan); margin-right: 6px;
+    animation: live-blink 1.6s ease-in-out infinite;
+  }
+  @keyframes live-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+  .road { fill: #1B2434; }
+  .lane-dash { stroke: #2E3A4E; stroke-width: 2; stroke-dasharray: 10 10; }
+
+  .car-w, .car-e { animation-duration: 8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  .car-n, .car-s { animation-duration: 8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-delay: -4s; }
+  .car-w { animation-name: car-flow-x; }
+  .car-e { animation-name: car-flow-x-rev; }
+  .car-n { animation-name: car-flow-y; }
+  .car-s { animation-name: car-flow-y-rev; }
+
+  @keyframes car-flow-x {
+    0% { transform: translateX(-180px); }
+    8% { transform: translateX(0); }
+    50% { transform: translateX(0); }
+    55% { transform: translateX(0); }
+    90% { transform: translateX(300px); }
+    100% { transform: translateX(300px); }
+  }
+  @keyframes car-flow-x-rev {
+    0% { transform: translateX(180px); }
+    8% { transform: translateX(0); }
+    50% { transform: translateX(0); }
+    55% { transform: translateX(0); }
+    90% { transform: translateX(-300px); }
+    100% { transform: translateX(-300px); }
+  }
+  @keyframes car-flow-y {
+    0% { transform: translateY(-180px); }
+    8% { transform: translateY(0); }
+    50% { transform: translateY(0); }
+    55% { transform: translateY(0); }
+    90% { transform: translateY(300px); }
+    100% { transform: translateY(300px); }
+  }
+  @keyframes car-flow-y-rev {
+    0% { transform: translateY(180px); }
+    8% { transform: translateY(0); }
+    50% { transform: translateY(0); }
+    55% { transform: translateY(0); }
+    90% { transform: translateY(-300px); }
+    100% { transform: translateY(-300px); }
+  }
+
+  .lamp-h-red, .lamp-h-green, .lamp-h-amber { animation-duration: 8s; animation-iteration-count: infinite; }
+  .lamp-v-red, .lamp-v-green, .lamp-v-amber { animation-duration: 8s; animation-iteration-count: infinite; animation-delay: -4s; }
+  .lamp-h-red, .lamp-v-red { fill: #FF5D5D; animation-name: lamp-red; }
+  .lamp-h-green, .lamp-v-green { fill: #4ADE80; animation-name: lamp-green; }
+  .lamp-h-amber, .lamp-v-amber { fill: var(--amber); animation-name: lamp-amber; }
+
+  @keyframes lamp-red {
+    0%, 46% { opacity: 1; }
+    50%, 91% { opacity: 0.15; }
+    95%, 100% { opacity: 1; }
+  }
+  @keyframes lamp-green {
+    0%, 46% { opacity: 0.15; }
+    50%, 91% { opacity: 1; }
+    95%, 100% { opacity: 0.15; }
+  }
+  @keyframes lamp-amber {
+    0%, 46% { opacity: 0.15; }
+    48%, 49% { opacity: 1; }
+    51%, 91% { opacity: 0.15; }
+    93%, 94% { opacity: 1; }
+    96%, 100% { opacity: 0.15; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .car-w, .car-e, .car-n, .car-s,
+    .lamp-h-red, .lamp-h-green, .lamp-h-amber,
+    .lamp-v-red, .lamp-v-green, .lamp-v-amber,
+    .sim-caption .live-dot {
+      animation: none !important;
+    }
+    .lamp-h-green, .lamp-v-red { opacity: 1 !important; }
+    .lamp-h-red, .lamp-v-green, .lamp-h-amber, .lamp-v-amber { opacity: 0.15 !important; }
+  }
+
+  /* ---------- Traffic-light scroll signature ---------- */
+  .signal-rail {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 90;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  .signal-lamp {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #232C3D;
+    border: 1px solid var(--border);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+  }
+  .signal-lamp.red.active { background: #FF5D5D; box-shadow: 0 0 12px 3px rgba(255,93,93,0.55); }
+  .signal-lamp.amber.active { background: var(--amber); box-shadow: 0 0 12px 3px rgba(255,176,32,0.55); }
+  .signal-lamp.green.active { background: #4ADE80; box-shadow: 0 0 12px 3px rgba(74,222,128,0.55); }
+  @media (max-width: 860px) { .signal-rail { display: none; } }
+
+  /* ---------- Certifications ---------- */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 760px) { .cert-grid { grid-template-columns: 1fr; } }
+  .cert-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    background: var(--ink-2);
+    position: relative;
+    overflow: hidden;
+  }
+  .cert-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--amber), var(--cyan));
+  }
+  .cert-card h3 { font-size: 1rem; margin-bottom: 8px; }
+  .cert-card .cert-org { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--cyan); margin-bottom: 10px; display: block; }
+  .cert-card p { color: var(--muted); font-size: 0.88rem; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-logo">Pallavi<span class="dot">.</span>dev</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certs</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="signal-rail" aria-hidden="true">
+  <div class="signal-lamp red active" data-lamp="red"></div>
+  <div class="signal-lamp amber" data-lamp="amber"></div>
+  <div class="signal-lamp green" data-lamp="green"></div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow mono">AVAILABLE FOR FREELANCE WORK</span>
+      <h1>Turning data and code into things people can actually use<span class="accent">.</span></h1>
+      <p class="lede">I got into tech trying to fix traffic signals with reinforcement learning. Now I build ML systems, data-driven dashboards, and full-stack apps where the numbers have to hold up outside the notebook.</p>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">See my work</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+    <div>
+      <div class="node-graph" aria-hidden="true">
+        <svg viewBox="0 0 400 400" overflow="hidden">
+          <clipPath id="simClip"><rect x="0" y="0" width="400" height="400"/></clipPath>
+          <g clip-path="url(#simClip)">
+            <rect class="road" x="0" y="170" width="400" height="60"/>
+            <rect class="road" x="170" y="0" width="60" height="400"/>
+            <line class="lane-dash" x1="0" y1="200" x2="165" y2="200"/>
+            <line class="lane-dash" x1="235" y1="200" x2="400" y2="200"/>
+            <line class="lane-dash" x1="200" y1="0" x2="200" y2="165"/>
+            <line class="lane-dash" x1="200" y1="235" x2="200" y2="400"/>
+
+            <rect class="car car-w" x="130" y="204" width="26" height="14" rx="3" fill="var(--cyan)"/>
+            <rect class="car car-e" x="244" y="182" width="26" height="14" rx="3" fill="var(--cyan)"/>
+            <rect class="car car-n" x="204" y="130" width="14" height="26" rx="3" fill="var(--amber)"/>
+            <rect class="car car-s" x="182" y="244" width="14" height="26" rx="3" fill="var(--amber)"/>
+          </g>
+
+          <line x1="200" y1="122" x2="200" y2="140" stroke="var(--border)" stroke-width="2"/>
+          <rect x="188" y="80" width="24" height="42" rx="6" fill="var(--panel)" stroke="var(--border)"/>
+          <circle class="lamp-h-red" cx="200" cy="92" r="5"/>
+          <circle class="lamp-h-amber" cx="200" cy="101" r="5"/>
+          <circle class="lamp-h-green" cx="200" cy="110" r="5"/>
+
+          <line x1="278" y1="200" x2="296" y2="200" stroke="var(--border)" stroke-width="2"/>
+          <rect x="296" y="188" width="42" height="24" rx="6" fill="var(--panel)" stroke="var(--border)"/>
+          <circle class="lamp-v-red" cx="308" cy="200" r="5"/>
+          <circle class="lamp-v-amber" cx="317" cy="200" r="5"/>
+          <circle class="lamp-v-green" cx="326" cy="200" r="5"/>
+        </svg>
+      </div>
+      <div class="sim-caption"><span class="live-dot"></span>SIMULATED — ADAPTIVE SIGNAL CONTROL, MODELED ON MY DQN RESEARCH</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <span class="sec-num mono reveal">01</span>
+    <h2 class="reveal">About</h2>
+
+    <div class="pull-quote reveal" style="margin-top:32px;">"I got interested in tech the way most people don't expect: by trying to fix traffic, and realizing the hard part was never the model."</div>
+
+    <div class="about-grid">
+      <div>
+        <p class="reveal">I built a Vehicle Actuated Control system using a Deep Q-Network trained on 100,000+ synthetic traffic scenarios. It went beyond a class project; it became a peer-reviewed, Scopus-indexed publication (ACT 2025) on managing urban traffic signals dynamically instead of on fixed timers. That project taught me the unglamorous part of ML: cleaning noisy data, fighting overfitting, and proving your numbers hold up outside the notebook.</p>
+        <p class="reveal reveal-delay-1">But models are only useful if something ships around them — so I kept building on both sides of that line. At Mphasis, I owned an A/B testing system end to end: experiment design, statistical testing, and EDA across 300,000+ user interactions that surfaced a real 15% churn drop. On the engineering side, I've shipped full-stack platforms — a role-based Court Case Management system, an NLP-powered civic issue reporter — with React, Node.js, Java, and MongoDB.</p>
+        <p class="reveal reveal-delay-2">That's the combination I bring to any role: the statistical rigor to know a result is real, and the engineering to actually ship it — whether that's ML, full-stack development, or data analysis.</p>
+      </div>
+      <div class="fact-list mono reveal reveal-delay-1">
+        <div class="fact"><span>Role</span><span>ML + Full-Stack Dev</span></div>
+        <div class="fact"><span>Based in</span><span>Bengaluru, India</span></div>
+        <div class="fact"><span>Status</span><span>Open for freelance</span></div>
+        <div class="fact"><span>Previously</span><span>SWE Intern (Python) @ Mphasis</span></div>
+        <div class="fact"><span>Published</span><span>ACT 2025, Scopus</span></div>
+        <div class="fact"><span>Award</span><span>Best Presenter, ACT 2025</span></div>
+        <div class="fact"><span>CGPA</span><span>8.5+</span></div>
+        <div class="fact"><span>Graduating</span><span>Aug 2026</span></div>
+      </div>
+    </div>
+
+    <div class="stat-strip reveal reveal-delay-2">
+      <div class="stat-cell">
+        <span class="num">98.76%</span>
+        <span class="lbl">Model Accuracy</span>
+      </div>
+      <div class="stat-cell">
+        <span class="num">300K+</span>
+        <span class="lbl">Interactions Analyzed</span>
+      </div>
+      <div class="stat-cell">
+        <span class="num">25%</span>
+        <span class="lbl">Efficiency Gain, Court System</span>
+      </div>
+      <div class="stat-cell">
+        <span class="num">5+</span>
+        <span class="lbl">Salesforce Superbadges</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:var(--ink-2);">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num mono">02</span>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-card">
+        <h3><span class="tick"></span>Machine Learning</h3>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">TensorFlow</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">Reinforcement Learning</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="tick"></span>Data & Dashboards</h3>
+        <div class="tags">
+          <span class="tag">Streamlit</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Pandas</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="tick"></span>Full-Stack Dev</h3>
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Java</span>
+          <span class="tag">Kotlin</span>
+          <span class="tag">Salesforce</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num mono">03</span>
+      <h2>Certifications & simulations</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <span class="cert-org">ORACLE UNIVERSITY</span>
+        <h3>Oracle APEX: Foundations</h3>
+        <p>Certification</p>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">CORATIA & TEACHNOOK</span>
+        <h3>AI Mentorship Program</h3>
+        <p>Applied AI mentorship track</p>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">ACCENTURE · FORAGE</span>
+        <h3>Data Analytics & Visualization</h3>
+        <p>Job simulation</p>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">WALMART GLOBAL TECH · FORAGE</span>
+        <h3>Advanced Software Engineering</h3>
+        <p>Job simulation</p>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">TCS LAST MILE</span>
+        <h3>Salesforce Administration</h3>
+        <p>LWC, Apex — 5+ superbadges earned</p>
+      </div>
+      <div class="cert-card" style="border-color: rgba(255,176,32,0.4);">
+        <span class="cert-org" style="color: var(--amber);">ACT 2025 CONFERENCE</span>
+        <h3>Best Presenter Award</h3>
+        <p>For presenting the DQN traffic-signal research</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num mono">04</span>
+      <h2>Selected work</h2>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 40 40"><rect x="14" y="4" width="12" height="30" rx="4" fill="var(--panel)" stroke="var(--border)"/><circle cx="20" cy="11" r="3" fill="#FF5D5D" opacity="0.2"/><circle cx="20" cy="19" r="3" fill="var(--amber)" opacity="0.2"/><circle class="mini-signal-lit" cx="20" cy="27" r="3" fill="#4ADE80"/></svg>
+          </div>
+          <h3>DQN-Based Vehicle Actuated Control</h3>
+        </div>
+        <span class="project-badge">Published Research</span>
+      </div>
+      <p>A Deep Q-Network trained on 100,000+ synthetic traffic scenarios to manage urban signals dynamically instead of on fixed timers — 98.76% accuracy, 20% cut in simulated wait times. Peer-reviewed and Scopus-indexed, presented at ACT 2025.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Deep Q-Networks</span><span class="tag">Simulation</span>
+      </div>
+      <p style="margin-top:14px;"><a href="https://github.com/pallavi-1609/Vehicle-Actuated-Control" class="btn btn-ghost" style="padding:8px 16px;font-size:0.82rem;">View repo →</a></p>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 40 40"><line x1="4" y1="34" x2="36" y2="34" stroke="var(--border)" stroke-width="1.5"/><rect class="ab-bar-a" x="10" y="10" width="7" height="24" fill="var(--cyan)"/><rect class="ab-bar-b" x="23" y="10" width="7" height="24" fill="var(--amber)"/></svg>
+          </div>
+          <h3>A/B Testing Analysis System</h3>
+        </div>
+        <span class="project-badge">Mphasis Internship</span>
+      </div>
+      <p>Scoped and built an end-to-end A/B testing system from zero — owned the experiment design, ran the statistical testing, and analyzed 300,000+ user interactions through EDA to surface a 15% churn drop tied to one specific feature. Not a dashboard for its own sake — a finding someone used to make a call.</p>
+      <div class="tags">
+        <span class="tag">Streamlit</span><span class="tag">Pandas</span><span class="tag">Statistics</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 40 40"><polyline points="4,32 14,22 22,26 32,8" fill="none" stroke="var(--cyan)" stroke-width="2.5" class="trend-line" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>E-Commerce Intelligence Dashboard</h3>
+        </div>
+        <span class="project-badge">Client Project</span>
+      </div>
+      <p>A predictive analytics dashboard for an e-commerce business — sales trends, customer segments, and demand forecasting, wrapped in a custom dark-themed UI built for daily use.</p>
+      <div class="tags">
+        <span class="tag">Streamlit</span><span class="tag">Predictive Analytics</span><span class="tag">Custom UI</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 40 40"><g class="scale-icon"><line x1="20" y1="6" x2="20" y2="30" stroke="var(--muted)" stroke-width="2"/><line x1="9" y1="12" x2="31" y2="12" stroke="var(--muted)" stroke-width="2"/><circle cx="9" cy="18" r="4" fill="none" stroke="var(--muted)" stroke-width="1.5"/><circle cx="31" cy="18" r="4" fill="none" stroke="var(--muted)" stroke-width="1.5"/></g><line x1="12" y1="34" x2="28" y2="34" stroke="var(--muted)" stroke-width="2"/></svg>
+          </div>
+          <h3>Court Case Management Platform</h3>
+        </div>
+        <span class="project-badge">Full-Stack</span>
+      </div>
+      <p>A web platform for managing court cases, hearings, and records — role-based access for 5 user types (Admin, Judge, Lawyer, User), REST APIs for secure case handling, and automated scheduling that improved operational efficiency by 25%.</p>
+      <div class="tags">
+        <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Java</span>
+      </div>
+      <p style="margin-top:14px;"><a href="https://github.com/pallavi-1609/Court-Management-System-Project" class="btn btn-ghost" style="padding:8px 16px;font-size:0.82rem;">View repo →</a></p>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 40 40"><circle class="pin-ping" cx="20" cy="27" r="9" fill="none" stroke="var(--amber)" stroke-width="2"/><path d="M20 6c-6 0-10 4.5-10 10 0 7 10 16 10 16s10-9 10-16c0-5.5-4-10-10-10z" fill="var(--amber)"/></svg>
+          </div>
+          <h3>Crowdsourced Civic Issue Reporting</h3>
+        </div>
+        <span class="project-badge">Full-Stack</span>
+      </div>
+      <p>A platform combining NLP-based complaint classification with an Android/Kotlin/Java mobile layer, geo-tagging, and real-time tracking — full stack, end to end, from citizen report to resolution.</p>
+      <div class="tags">
+        <span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">NLP</span><span class="tag">Android</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 40 40"><defs><clipPath id="dropClip"><path d="M20 4c-7 10-12 16-12 22a12 12 0 0024 0c0-6-5-12-12-22z"/></clipPath></defs><path d="M20 4c-7 10-12 16-12 22a12 12 0 0024 0c0-6-5-12-12-22z" fill="none" stroke="var(--cyan)" stroke-width="1.5"/><rect class="water-fill" x="6" y="10" width="28" height="24" fill="var(--cyan)" clip-path="url(#dropClip)"/></svg>
+          </div>
+          <h3>Smart Irrigation System</h3>
+        </div>
+        <span class="project-badge">IoT</span>
+      </div>
+      <p>An IoT-based precision farming system using real-time soil moisture sensors to trigger irrigation automatically instead of on a fixed schedule — cutting water waste by 25–30%.</p>
+      <div class="tags">
+        <span class="tag">IoT</span><span class="tag">Java</span><span class="tag">Sensors</span>
+      </div>
+      <p style="margin-top:14px;"><a href="https://github.com/pallavi-1609/SIS-Smart-Irrigation-System-for-Precision-Farming" class="btn btn-ghost" style="padding:8px 16px;font-size:0.82rem;">View repo →</a></p>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="3" fill="none" stroke="var(--border)" stroke-width="1.5"/><line x1="6" y1="6" x2="34" y2="6" class="scan-line" stroke="var(--amber)" stroke-width="2"/></svg>
+          </div>
+          <h3>Food-101 Image Classifier</h3>
+        </div>
+        <span class="project-badge">ML</span>
+      </div>
+      <p>A CNN-based deep learning model classifying food images into 101 categories on the Food-101 dataset — image preprocessing, augmentation, and transfer learning.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">CNN</span><span class="tag">TensorFlow</span>
+      </div>
+      <p style="margin-top:14px;"><a href="https://github.com/pallavi-1609/FOOD-101" class="btn btn-ghost" style="padding:8px 16px;font-size:0.82rem;">View repo →</a></p>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 40 40"><rect x="4" y="10" width="32" height="18" rx="9" fill="none" stroke="var(--border)" stroke-width="1.5"/><circle class="chat-dot d1" cx="14" cy="19" r="2.2" fill="var(--cyan)"/><circle class="chat-dot d2" cx="20" cy="19" r="2.2" fill="var(--cyan)"/><circle class="chat-dot d3" cx="26" cy="19" r="2.2" fill="var(--cyan)"/></svg>
+          </div>
+          <h3>LLM Chatbot Interface</h3>
+        </div>
+        <span class="project-badge">ML</span>
+      </div>
+      <p>An interactive chatbot UI powered by the Qwen LLM via Hugging Face, wrapped in a clean Gradio conversation interface and easily deployable locally.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Hugging Face</span><span class="tag">Gradio</span>
+      </div>
+      <p style="margin-top:14px;"><a href="https://github.com/pallavi-1609/Chatbot" class="btn btn-ghost" style="padding:8px 16px;font-size:0.82rem;">View repo →</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--ink-2);">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Have a project in mind?</h2>
+      <p>Looking for Machine Learning, Java/Full-Stack, or Data Analyst work where it takes both statistical rigor and code that actually ships. If that's what you're hiring for, my inbox is open.</p>
+      <div class="contact-links">
+        <a href="mailto:naralapallavi6@gmail.com" class="btn btn-primary">Email me</a>
+        <a href="https://www.linkedin.com/in/pallavi-narala-13a614256/" class="btn btn-ghost">LinkedIn</a>
+        <a href="https://github.com/pallavi-1609" class="btn btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap mono">© 2026 Pallavi — Built &amp; deployed on GitHub Pages</div>
+</footer>
+
+<script>
+  (function () {
+    var lamps = {
+      red: document.querySelector('.signal-lamp.red'),
+      amber: document.querySelector('.signal-lamp.amber'),
+      green: document.querySelector('.signal-lamp.green')
+    };
+    function updateSignal() {
+      var scrollTop = window.scrollY || document.documentElement.scrollTop;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docHeight > 0 ? scrollTop / docHeight : 0;
+
+      lamps.red.classList.toggle('active', pct < 0.4);
+      lamps.amber.classList.toggle('active', pct >= 0.25 && pct < 0.75);
+      lamps.green.classList.toggle('active', pct >= 0.6);
+    }
+    window.addEventListener('scroll', updateSignal, { passive: true });
+    updateSignal();
+  })();
+
+  (function () {
+    var targets = document.querySelectorAll(
+      '.reveal, .sec-head, .skill-card, .cert-card, .project, .contact-box'
+    );
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(function (el) { el.classList.add('in-view'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function (el) { observer.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
