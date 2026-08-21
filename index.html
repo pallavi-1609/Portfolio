@@ -264,7 +264,7 @@
   /* ---------- Skills ---------- */
   .skill-groups {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 28px;
   }
   @media (max-width: 760px) { .skill-groups { grid-template-columns: 1fr; } }
@@ -560,9 +560,9 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow mono">AVAILABLE FOR FREELANCE WORK</span>
+      <span class="eyebrow mono">OPEN TO FULL-TIME/PART-TIME ROLES</span>
       <h1>Turning data and code into things people can actually use<span class="accent">.</span></h1>
-      <p class="lede">I got into tech trying to fix traffic signals with reinforcement learning. Now I build ML systems, data-driven dashboards, and full-stack apps where the numbers have to hold up outside the notebook.</p>
+      <p class="lede">I work across ML research, data analysis, and full-stack engineering — from a published DQN traffic-control model to production A/B testing systems, GenAI interfaces, and role-based platforms. My focus is the same wherever I'm working: numbers and code that hold up outside the notebook.</p>
       <div class="cta-row">
         <a href="#projects" class="btn btn-primary">See my work</a>
         <a href="#contact" class="btn btn-ghost">Get in touch</a>
@@ -609,23 +609,24 @@
     <span class="sec-num mono reveal">01</span>
     <h2 class="reveal">About</h2>
 
-    <div class="pull-quote reveal" style="margin-top:32px;">"I got interested in tech the way most people don't expect: by trying to fix traffic, and realizing the hard part was never the model."</div>
+    <div class="pull-quote reveal" style="margin-top:32px;">"Whether it's a model, a dataset, or a codebase, I want to know it actually holds up outside the notebook."</div>
 
     <div class="about-grid">
       <div>
-        <p class="reveal">I built a Vehicle Actuated Control system using a Deep Q-Network trained on 100,000+ synthetic traffic scenarios. It went beyond a class project; it became a peer-reviewed, Scopus-indexed publication (ACT 2025) on managing urban traffic signals dynamically instead of on fixed timers. That project taught me the unglamorous part of ML: cleaning noisy data, fighting overfitting, and proving your numbers hold up outside the notebook.</p>
-        <p class="reveal reveal-delay-1">But models are only useful if something ships around them — so I kept building on both sides of that line. At Mphasis, I owned an A/B testing system end to end: experiment design, statistical testing, and EDA across 300,000+ user interactions that surfaced a real 15% churn drop. On the engineering side, I've shipped full-stack platforms — a role-based Court Case Management system, an NLP-powered civic issue reporter — with React, Node.js, Java, and MongoDB.</p>
-        <p class="reveal reveal-delay-2">That's the combination I bring to any role: the statistical rigor to know a result is real, and the engineering to actually ship it — whether that's ML, full-stack development, or data analysis.</p>
+        <p class="reveal">My research background is a peer-reviewed, Scopus-indexed publication (ACT 2025): a Deep Q-Network trained on 100,000+ synthetic traffic scenarios to manage urban signals dynamically instead of on fixed timers. During my internship at Mphasis, I owned an end-to-end A/B testing system — experiment design, statistical testing, and EDA across 300,000+ user interactions that surfaced a real 15% churn drop — and built a predictive analytics dashboard for e-commerce data. I currently evaluate and review AI system outputs at AirDawg Labs.</p>
+        <p class="reveal reveal-delay-1">On the engineering side, I've shipped full-stack platforms end to end — a role-based Court Case Management system, an NLP-powered civic issue reporter, and GenAI-backed interfaces — with React, Node.js, Java, MongoDB, and Hugging Face/LLM tooling.</p>
+        <p class="reveal reveal-delay-2">That combination is what I bring to any role: the statistical and research rigor to know a result is real, and the engineering to actually ship it — whether that's ML, data science, AI evaluation, or full-stack development.</p>
       </div>
       <div class="fact-list mono reveal reveal-delay-1">
-        <div class="fact"><span>Role</span><span>ML + Full-Stack Dev</span></div>
+        <div class="fact"><span>Role</span><span>ML / Data / Full-Stack</span></div>
         <div class="fact"><span>Based in</span><span>Bengaluru, India</span></div>
-        <div class="fact"><span>Status</span><span>Open for freelance</span></div>
+        <div class="fact"><span>Status</span><span>Open to full-time roles</span></div>
+        <div class="fact"><span>Currently</span><span>AI System Evaluation & Reviewer @ AirDawg Labs</span></div>
         <div class="fact"><span>Previously</span><span>SWE Intern (Python) @ Mphasis</span></div>
         <div class="fact"><span>Published</span><span>ACT 2025, Scopus</span></div>
         <div class="fact"><span>Award</span><span>Best Presenter, ACT 2025</span></div>
         <div class="fact"><span>CGPA</span><span>8.5+</span></div>
-        <div class="fact"><span>Graduating</span><span>Aug 2026</span></div>
+        <div class="fact"><span>Graduating</span><span>Jun 2026</span></div>
       </div>
     </div>
 
@@ -658,21 +659,34 @@
     </div>
     <div class="skill-groups">
       <div class="skill-card">
-        <h3><span class="tick"></span>Machine Learning</h3>
+        <h3><span class="tick"></span>ML & Research</h3>
         <div class="tags">
           <span class="tag">Python</span>
           <span class="tag">TensorFlow</span>
           <span class="tag">Scikit-learn</span>
           <span class="tag">Reinforcement Learning</span>
+          <span class="tag">CNNs</span>
         </div>
       </div>
       <div class="skill-card">
-        <h3><span class="tick"></span>Data & Dashboards</h3>
+        <h3><span class="tick"></span>LLM & GenAI</h3>
+        <div class="tags">
+          <span class="tag">LLMs</span>
+          <span class="tag">RAG</span>
+          <span class="tag">Hugging Face</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">Gradio</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="tick"></span>Data & Analytics</h3>
         <div class="tags">
           <span class="tag">Streamlit</span>
           <span class="tag">Power BI</span>
           <span class="tag">SQL</span>
           <span class="tag">Pandas</span>
+          <span class="tag">A/B Testing</span>
+          <span class="tag">EDA</span>
         </div>
       </div>
       <div class="skill-card">
@@ -722,6 +736,11 @@
         <h3>Salesforce Administration</h3>
         <p>LWC, Apex — 5+ superbadges earned</p>
       </div>
+      <div class="cert-card">
+        <span class="cert-org">SAP LEARNING</span>
+        <h3>Exploring SAP Analytics Cloud</h3>
+        <p>Course</p>
+      </div>
       <div class="cert-card" style="border-color: rgba(255,176,32,0.4);">
         <span class="cert-org" style="color: var(--amber);">ACT 2025 CONFERENCE</span>
         <h3>Best Presenter Award</h3>
@@ -759,6 +778,39 @@
       <div class="project-top">
         <div class="project-header">
           <div class="project-icon">
+            <svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="6" fill="none" stroke="var(--cyan)" stroke-width="1.5"/><path d="M14 20l4 4 8-8" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="scan-line"/></svg>
+          </div>
+          <h3>AI System Evaluation & Review</h3>
+        </div>
+        <span class="project-badge">AirDawg Labs — Current</span>
+      </div>
+      <p>Evaluating AI system outputs on assigned coding and eval tasks across two tracks, Terminus and Sentinel, submitted through Snorkel. Now also serving as a reviewer on the Sentinel track, assessing the quality and correctness of submitted work.</p>
+      <div class="tags">
+        <span class="tag">AI Evaluation</span><span class="tag">Review</span><span class="tag">Terminus</span><span class="tag">Sentinel</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 40 40"><rect x="8" y="4" width="24" height="32" rx="3" fill="none" stroke="var(--border)" stroke-width="1.5"/><line x1="13" y1="12" x2="27" y2="12" stroke="var(--muted)" stroke-width="1.5"/><line x1="13" y1="18" x2="27" y2="18" stroke="var(--muted)" stroke-width="1.5"/><line x1="13" y1="24" x2="22" y2="24" stroke="var(--muted)" stroke-width="1.5"/><circle class="pin-ping" cx="27" cy="24" r="3" fill="var(--amber)"/></svg>
+          </div>
+          <h3>Contract X-Ray</h3>
+        </div>
+        <span class="project-badge">LLM / GenAI</span>
+      </div>
+      <p>An LLM-based tool that reads a rental agreement, loan contract, or similar consumer document and flags risky clauses in plain English against a fixed 10-category risk taxonomy. The core engineering problem was grounding, not prompting: every flagged clause must come back as an exact quote from the source text, which is then programmatically verified as a true substring before it's shown to the user — unverified claims are suppressed rather than trusted. Runs in an offline heuristic mode (zero setup, zero API cost) or an LLM mode via the Claude API, deployed on Hugging Face Spaces with Streamlit.</p>
+      <div class="tags">
+        <span class="tag">LLM</span><span class="tag">Claude API</span><span class="tag">Streamlit</span><span class="tag">Python</span><span class="tag">Evaluation</span>
+      </div>
+      <p style="margin-top:14px;"><a href="https://github.com/pallavi-1609/contract-xray" class="btn btn-ghost" style="padding:8px 16px;font-size:0.82rem;">View repo →</a></p>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-header">
+          <div class="project-icon">
             <svg viewBox="0 0 40 40"><line x1="4" y1="34" x2="36" y2="34" stroke="var(--border)" stroke-width="1.5"/><rect class="ab-bar-a" x="10" y="10" width="7" height="24" fill="var(--cyan)"/><rect class="ab-bar-b" x="23" y="10" width="7" height="24" fill="var(--amber)"/></svg>
           </div>
           <h3>A/B Testing Analysis System</h3>
@@ -779,9 +831,9 @@
           </div>
           <h3>E-Commerce Intelligence Dashboard</h3>
         </div>
-        <span class="project-badge">Client Project</span>
+        <span class="project-badge">Mphasis Internship</span>
       </div>
-      <p>A predictive analytics dashboard for an e-commerce business — sales trends, customer segments, and demand forecasting, wrapped in a custom dark-themed UI built for daily use.</p>
+      <p>Built during my internship at Mphasis, alongside the A/B testing system — a predictive analytics dashboard for the business's e-commerce data: sales trends, customer segments, and demand forecasting, wrapped in a custom dark-themed UI built for daily use.</p>
       <div class="tags">
         <span class="tag">Streamlit</span><span class="tag">Predictive Analytics</span><span class="tag">Custom UI</span>
       </div>
@@ -818,6 +870,7 @@
       <div class="tags">
         <span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">NLP</span><span class="tag">Android</span>
       </div>
+      <p style="margin-top:14px;"><a href="https://github.com/pallavi-1609/Crowdsourced-Civic-lssue-Reporting-and-Resolution-System" class="btn btn-ghost" style="padding:8px 16px;font-size:0.82rem;">View repo →</a></p>
     </div>
 
     <div class="project">
@@ -835,6 +888,23 @@
         <span class="tag">IoT</span><span class="tag">Java</span><span class="tag">Sensors</span>
       </div>
       <p style="margin-top:14px;"><a href="https://github.com/pallavi-1609/SIS-Smart-Irrigation-System-for-Precision-Farming" class="btn btn-ghost" style="padding:8px 16px;font-size:0.82rem;">View repo →</a></p>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 40 40"><rect x="6" y="14" width="28" height="14" rx="6" fill="none" stroke="var(--cyan)" stroke-width="1.5"/><circle cx="14" cy="21" r="3" fill="var(--cyan)"/><circle cx="26" cy="21" r="3" fill="var(--cyan)"/></svg>
+          </div>
+          <h3>Adaptive VR Learning for Disabled Students</h3>
+        </div>
+        <span class="project-badge">Academic Team Project</span>
+      </div>
+      <p>An immersive VR learning environment built to support students with learning difficulties — interactive educational content designed for visual and experiential learning rather than conventional methods. Contributed across the project lifecycle: environment development, feature implementation, testing, and the final presentation.</p>
+      <div class="tags">
+        <span class="tag">Unity</span><span class="tag">C#</span><span class="tag">VR</span><span class="tag">3D Design</span>
+      </div>
+      <p style="margin-top:14px;"><a href="https://github.com/pallavi-1609/VR-Learning-for-disabled-people" class="btn btn-ghost" style="padding:8px 16px;font-size:0.82rem;">View repo →</a></p>
     </div>
 
     <div class="project">
